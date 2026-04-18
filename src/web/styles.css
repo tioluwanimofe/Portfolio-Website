@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-ink: #0D0D0F;
+  --color-paper: #F5F4F0;
+  --color-pure: #FFFFFF;
+  --color-accent: #F97316;
+  --color-accent-dim: #7C3B00;
+  --color-muted-text: #6B6B6B;
+  --color-warm-border: #E2E1DC;
+  --color-dark-border: #2A2A2E;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-color: var(--accent-color);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: #F5F4F0;
+  --foreground: #0D0D0F;
+  --card: #FFFFFF;
+  --card-foreground: #0D0D0F;
+  --popover: #FFFFFF;
+  --popover-foreground: #0D0D0F;
+  --primary: #0D0D0F;
+  --primary-foreground: #F5F4F0;
+  --secondary: #E8E7E3;
+  --secondary-foreground: #0D0D0F;
+  --muted: #E8E7E3;
+  --muted-foreground: #6B6B6B;
+  --accent-color: #F97316;
+  --accent-foreground: #FFFFFF;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #E2E1DC;
+  --input: #E2E1DC;
+  --ring: #F97316;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: #F5F4F0;
+  color: #0D0D0F;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Syne", sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* Hero circuit SVG animation */
+@keyframes pulse-node {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease both;
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* Markdown prose styles */
+.prose {
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #0D0D0F;
+}
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: "Syne", sans-serif;
+  letter-spacing: -0.02em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.prose h1 { font-size: 2rem; }
+.prose h2 { font-size: 1.5rem; }
+.prose h3 { font-size: 1.25rem; }
+.prose p { margin: 1rem 0; }
+.prose a { color: #F97316; text-decoration: underline; }
+.prose code {
+  font-family: "JetBrains Mono", monospace;
+  background: #E8E7E3;
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.875em;
+}
+.prose pre {
+  background: #0D0D0F;
+  color: #F5F4F0;
+  padding: 1.25rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.prose ul, .prose ol {
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+.prose li { margin: 0.375rem 0; }
+.prose blockquote {
+  border-left: 3px solid #F97316;
+  padding-left: 1rem;
+  color: #6B6B6B;
+  margin: 1.5rem 0;
+  font-style: italic;
+}
+.prose hr {
+  border: none;
+  border-top: 1px solid #E2E1DC;
+  margin: 2rem 0;
+}
+.prose strong { font-weight: 600; }
+.prose img { max-width: 100%; border-radius: 4px; margin: 1rem 0; }
