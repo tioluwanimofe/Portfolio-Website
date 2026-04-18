@@ -4,6 +4,8 @@
   "private": true,
   "dependencies": {
     "@ai-sdk/openai": "^3.0.41",
+    "@libsql/client": "^0.17.2",
+    "@netlify/functions": "^5.2.0",
     "@radix-ui/react-slot": "^1.2.4",
     "@runablehq/website-runtime": "^0.10.0",
     "ai": "^6.0.116",
@@ -50,6 +52,7 @@
   },
   "scripts": {
     "build": "tsgo && ([ ! -f autumn.config.ts ] || bunx tsc --noEmit --skipLibCheck autumn.config.ts) && vite build",
+    "build:netlify": "vite build",
     "cf-typegen": "wrangler types",
     "check": "tsgo && vite build && wrangler deploy --dry-run",
     "dev": "vite",
