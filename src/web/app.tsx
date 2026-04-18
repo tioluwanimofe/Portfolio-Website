@@ -24,7 +24,7 @@ function App() {
         <Route path="/blog/:slug" component={BlogPost} />
       </Switch>
       {import.meta.env.DEV && <AgentFeedback />}
-      {<RunableBadge />}
+      {/* RunableBadge removed */}
     </Provider>
   );
 }
