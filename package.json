@@ -1,13 +1,12 @@
 {
-  "name": "sandbox-website-template",
-  "description": "A template for building a React application with Vite, Hono, and Cloudflare Workers",
+  "name": "tio-adesanya-portfolio",
+  "description": "Portfolio of Tio Adesanya, electrical and computer engineer studying applied AI",
   "private": true,
   "dependencies": {
     "@ai-sdk/openai": "^3.0.41",
     "@libsql/client": "^0.17.2",
     "@netlify/functions": "^5.2.0",
     "@radix-ui/react-slot": "^1.2.4",
-    "@runablehq/website-runtime": "^0.10.0",
     "ai": "^6.0.116",
     "atmn": "1.1.8",
     "autumn-js": "1.2.0",
@@ -24,7 +23,6 @@
     "react-dom": "19.2.4",
     "react-hook-form": "^7.71.2",
     "react-icons": "^5.6.0",
-    "runable-website-runtime": "^0.0.14",
     "tailwind-merge": "^3.5.0",
     "wouter": "^3.9.0",
     "zod": "^4.3.6"

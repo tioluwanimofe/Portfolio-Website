@@ -3,12 +3,42 @@ import Footer from "../components/Footer";
 
 const projects = [
   {
+    id: "campus-radar",
+    title: "Nashville Campus Radar",
+    category: "Live App",
+    year: "2026",
+    tags: ["React", "TypeScript", "Netlify"],
+    href: "https://nashville-campus-radar.netlify.app",
+    featured: false,
+    desc: "After I graduated and moved out, I had a hard time finding free or affordable food. Campus Radar checks campus calendars and shows students where there's food.",
+  },
+  {
+    id: "food-for-budget",
+    title: "Food for Budget",
+    category: "Live App",
+    year: "2026",
+    tags: ["React", "Optimization"],
+    href: "https://food-for-budget.vercel.app/",
+    featured: false,
+    desc: "When I came to America from Nigeria, I was always doing the math on what I could afford. Type in your budget and it finds the best fast-food meal for your goal.",
+  },
+  {
+    id: "brightest-planner",
+    title: "Brightest Planner",
+    category: "Live App",
+    year: "2026",
+    tags: ["JavaScript", "Supabase"],
+    href: "https://brightestplanner.netlify.app",
+    featured: false,
+    desc: "A friend asked me for one place to keep her classes and her plans. It grew to hold notes, a schedule and a diary, and she and other friends have accounts on it today.",
+  },
+  {
     id: "voice-recorder",
     title: "Embedded Digital Voice Recorder",
     category: "Embedded Systems · Senior Design",
     year: "2026",
-    desc: "Designed a real-time embedded audio recording system using PIC18F47Q84 in C. Configured ADC (~8kHz sampling) and DAC for signal acquisition and playback. Implemented SPI-based microSD storage with multi-file support. Interrupt-driven firmware with Timer0 scheduling, UART debugging, and FSM control. Presented at TNU Undergraduate Research Symposium, Spring 2026.",
-    tags: ["C", "PIC18F47Q84", "SPI", "ADC/DAC", "Timer0", "FSM", "UART", "microSD"],
+    desc: "A standalone voice recorder on a microcontroller that captures, stores and plays back sound. Presented at the TNU Undergraduate Research Symposium, Spring 2026.",
+    tags: ["C/C++", "Audio", "Microcontroller"],
     featured: true,
     href: "https://github.com/tioluwanimofe/Embedded-Voice-Recorder",
     advisors: "Dr. Mark Nardin & Dr. Alfred Cawthorne",
@@ -17,7 +47,7 @@ const projects = [
     id: "cpu-verilog",
     title: "32-Bit CPU in Verilog",
     category: "Digital Design · HDL",
-    year: "2025",
+    year: "2024",
     desc: "Designed custom 32-bit processor with arithmetic, logic, and jump instructions. Implemented datapath and control unit modules in Verilog. Validated using simulation testbenches.",
     tags: ["Verilog", "HDL", "ALU", "Datapath", "CPU Architecture"],
     featured: false,
@@ -31,13 +61,13 @@ const projects = [
     desc: "Dual-PCB embedded interface system for scientific instrumentation testing. Implemented RS232 communication, MOSFET drivers, and relay switching circuits.",
     tags: ["RS232", "MOSFET", "KiCAD", "PCB", "Relays", "Embedded"],
     featured: false,
-    href: "https://github.com/tioluwanimofe",
+    href: "https://github.com/tioluwanimofe/neocera-test-junior-project-2024_2025",
   },
   {
     id: "robot",
     title: "Arduino Wireless Robot",
     category: "Robotics · Hardware",
-    year: "2024",
+    year: "2023",
     desc: "Two-module transmitter/receiver Arduino system for wireless robot control. Custom RF communication protocol in C++ with real-time DC motor control via PWM.",
     tags: ["C++", "Arduino", "RF", "PWM", "Robotics"],
     featured: false,
@@ -57,7 +87,7 @@ const projects = [
     id: "virtual-assistant",
     title: "Virtual Assistant Bot",
     category: "Software · AI",
-    year: "2024",
+    year: "2022",
     desc: "Conversational virtual assistant in Python with NLP capabilities for task automation and context-aware responses.",
     tags: ["Python", "NLP", "Automation", "CLI"],
     featured: false,
@@ -67,7 +97,7 @@ const projects = [
     id: "microcontrollers",
     title: "Microcontrollers Final Project",
     category: "Embedded · Firmware",
-    year: "2024",
+    year: "2025",
     desc: "Capstone embedded systems firmware: GPIO, ADC, UART, I2C, timers, and interrupt-driven architecture.",
     tags: ["C", "Microcontrollers", "UART", "I2C", "Interrupts"],
     featured: false,
@@ -98,7 +128,7 @@ export default function Projects() {
           <p style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.75rem", color: "#F97316", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "0.75rem" }}>Work</p>
           <h1 style={{ fontFamily: "Syne, sans-serif", fontWeight: 800, fontSize: "clamp(2rem,5vw,3.5rem)", color: "#F5F4F0", letterSpacing: "-0.02em", marginBottom: "0.75rem" }}>Projects</h1>
           <p style={{ fontFamily: "DM Sans, sans-serif", fontSize: "1.05rem", color: "#A0A0A8", maxWidth: "560px", lineHeight: 1.65 }}>
-            Engineering builds from embedded firmware to hardware design — where code meets copper.
+            Apps I've built to help people, and the hardware I learned on.
           </p>
         </div>
       </section>

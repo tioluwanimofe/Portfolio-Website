@@ -2,15 +2,15 @@ export default function Footer() {
   return (
     <footer style={{ background: "#0D0D0F", borderTop: "1px solid #2A2A2E", marginTop: "auto" }}>
       <div className="max-w-6xl mx-auto px-6 py-12">
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "2rem" }} className="grid-cols-1 sm:grid-cols-3">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: "2rem" }} >
           {/* Identity */}
           <div>
             <p style={{ fontFamily: "Syne, sans-serif", fontWeight: 800, fontSize: "1.25rem", color: "#F5F4F0", letterSpacing: "-0.02em", marginBottom: "0.5rem" }}>
               Tio<span style={{ color: "#F97316" }}>.</span>
             </p>
             <p style={{ fontFamily: "DM Sans, sans-serif", fontSize: "0.875rem", color: "#6B6B6B", lineHeight: 1.6 }}>
-              Electrical & Computer Engineering<br />
-              Trevecca Nazarene University
+              Electrical & Computer Engineer<br />
+              M.S. Applied AI, Lipscomb University
             </p>
           </div>
 
@@ -40,12 +40,20 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* L.O.W. brand mark, the same one as in Tio's other projects */}
+        <div style={{ display: "flex", alignItems: "center", gap: "0.625rem", marginTop: "2rem" }}>
+          <img src="/low-128.png" alt="" width={36} height={36} />
+          <span style={{ fontFamily: "DM Sans, sans-serif", fontSize: "0.875rem", color: "#A0A0A8" }}>
+            A <b style={{ color: "#F5F4F0" }}>L.O.W.</b> project · Light of the World
+          </span>
+        </div>
+
         <div style={{ borderTop: "1px solid #2A2A2E", marginTop: "2rem", paddingTop: "1.25rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
-          <p style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.75rem", color: "#3A3A40" }}>
-            © {new Date().getFullYear()} Tioluwanimofe Adesanya
+          <p style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.75rem", color: "#8A8A92" }}>
+            © {new Date().getFullYear()} Tio Adesanya
           </p>
-          <p style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.75rem", color: "#3A3A40" }}>
-            Nashville, TN · ECE @ TNU
+          <p style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.75rem", color: "#8A8A92" }}>
+            Nashville, TN
           </p>
         </div>
       </div>

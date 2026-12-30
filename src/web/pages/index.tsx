@@ -3,66 +3,23 @@ import { Link } from "wouter";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import CircuitHero from "../components/CircuitHero";
+import { experience } from "../data/experience";
 
 /* ─── Data ──────────────────────────────────────────────────── */
-const experience = [
-  {
-    org: "Climb Works Design",
-    role: "Junior Electrical Engineer",
-    period: "Aug 2025 – Present",
-    location: "Hendersonville, TN",
-    desc: "Integrated LiDAR, RFID, and motor controllers into a unified embedded control system. Developed real-time monitoring dashboard for sensor data acquisition. Designed and debugged power management circuits; assembled and soldered PCBs. Validated 5 hardware prototypes.",
-    logo: "/logo-climbworks.png",
-    logoBg: "#fff",
-    current: true,
-  },
-  {
-    org: "Hayward Pool Products",
-    role: "Embedded Systems Engineer (Part-Time)",
-    period: "Aug 2025 – Present",
-    location: "Remote",
-    desc: "Designing a lab-grade embedded DAQ system with deterministic sampling and multi-channel acquisition. Developing low-level firmware in C for precision ADCs, pressure sensors, and tachometer inputs. Implementing phase-accurate RMS calculations for real-time efficiency characterization.",
-    logo: "/logo-hayward.png",
-    logoBg: "#fff",
-    current: true,
-  },
-  {
-    org: "Pro Charging Systems",
-    role: "Project Engineering Intern",
-    period: "May 2024 – Aug 2024",
-    location: "LaVergne, TN",
-    desc: "Built 10 hardware validation and charger test systems. Designed cables, enclosures, and 3D-printed components. Supported shaker table testing and electrical validation systems.",
-    logo: "/logo-pcs.jpg",
-    logoBg: "#fff",
-    current: false,
-  },
-  {
-    org: "Troy Salerno Electric Inc.",
-    role: "Electrical Engineering Intern",
-    period: "May 2023 – Aug 2023",
-    location: "Clarksville, TN",
-    desc: "Helped Tennesseans save money through green energy and solar electrical solutions.",
-    logo: "/logo-tselectric.png",
-    logoBg: "#1a1a1a",
-    current: false,
-  },
-  {
-    org: "TNU School of Engineering",
-    role: "Student Teaching Assistant",
-    period: "Aug 2023 – Jan 2024",
-    location: "Nashville, TN",
-    desc: "Taught Intro to Engineering Design, Physics I & II. Lab facilitation and student mentoring.",
-    logo: "/logo-tnu.png",
-    logoBg: "#fff",
-    current: false,
-  },
-];
-
 const education = [
+  {
+    org: "Lipscomb University",
+    degree: "M.S. in Applied Artificial Intelligence",
+    period: "Expected May 2028 · GPA 4.0",
+    location: "Nashville, TN",
+    desc: "Learning to use AI to serve people well, on top of the engineering I already know.",
+    logo: null,
+    logoBg: "#fff",
+  },
   {
     org: "Trevecca Nazarene University",
     degree: "B.S. Electrical Engineering & B.S. Computer Engineering, Minor in Mathematics",
-    period: "Graduated May 2026 · GPA 3.61",
+    period: "Graduated May 2026 · Cum Laude · GPA 3.63",
     location: "Nashville, TN",
     desc: "Relevant: Embedded Systems, Computer Architecture, Digital Logic Design, VLSI Design, Signals & Systems, Circuit Design",
     logo: "/logo-tnu.png",
@@ -127,19 +84,43 @@ const awards = [
   {
     title: "Dean's List",
     period: "Feb 2023",
-    rating: "GPA 3.61",
+    rating: "Awarded",
     desc: "Trevecca Nazarene University Dean's List recognition.",
   },
 ];
 
 const projects = [
   {
+    title: "Nashville Campus Radar",
+    category: "Live App",
+    tags: ["React", "TypeScript", "Netlify"],
+    href: "https://nashville-campus-radar.netlify.app",
+    featured: false,
+    desc: "After I graduated and moved out, I had a hard time finding free or affordable food. Campus Radar checks campus calendars and shows students where there's food.",
+  },
+  {
+    title: "Food for Budget",
+    category: "Live App",
+    tags: ["React", "Optimization"],
+    href: "https://food-for-budget.vercel.app/",
+    featured: false,
+    desc: "When I came to America from Nigeria, I was always doing the math on what I could afford. Type in your budget and it finds the best fast-food meal for your goal.",
+  },
+  {
+    title: "Brightest Planner",
+    category: "Live App",
+    tags: ["JavaScript", "Supabase"],
+    href: "https://brightestplanner.netlify.app",
+    featured: false,
+    desc: "A friend asked me for one place to keep her classes and her plans. It grew to hold notes, a schedule and a diary, and she and other friends have accounts on it today.",
+  },
+  {
     title: "Embedded Digital Voice Recorder",
     category: "Embedded Systems · Senior Design",
-    tags: ["C", "PIC18F47Q84", "SPI", "ADC/DAC", "FSM"],
+    tags: ["C/C++", "Audio", "Microcontroller"],
     href: "https://github.com/tioluwanimofe/Embedded-Voice-Recorder",
     featured: true,
-    desc: "Designed real-time audio recording system using PIC18F47Q84 in C. Configured ADC (~8kHz sampling) and DAC for acquisition/playback. Implemented SPI-based microSD with multi-file support. Interrupt-driven firmware with Timer0 scheduling, UART debugging, and FSM control.",
+    desc: "A standalone voice recorder on a microcontroller that captures, stores and plays back sound.",
   },
   {
     title: "32-Bit CPU in Verilog",
@@ -153,7 +134,7 @@ const projects = [
     title: "Set-Gi-Box",
     category: "Embedded · PCB Design",
     tags: ["RS232", "MOSFET", "KiCAD", "PCB"],
-    href: "https://github.com/tioluwanimofe",
+    href: "https://github.com/tioluwanimofe/neocera-test-junior-project-2024_2025",
     featured: false,
     desc: "Dual-PCB embedded interface for scientific instrumentation. RS232 communication, MOSFET drivers, relay switching circuits.",
   },
@@ -309,7 +290,7 @@ export default function Home() {
       <section id="home" style={{ background: "#0D0D0F", position: "relative", overflow: "hidden", padding: "4rem 0 5rem" }}>
         <CircuitHero />
         <div className="max-w-6xl mx-auto px-6 relative" style={{ zIndex: 2 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem", alignItems: "center" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", gap: "clamp(2rem,5vw,4rem)", alignItems: "center" }}>
 
             {/* Left — info card */}
             <div className="animate-fade-up">
@@ -321,16 +302,17 @@ export default function Home() {
                       Hi, I'm <span style={{ color: "#F97316" }}>Tioluwanimofe</span>
                     </h1>
                     <p style={{ fontFamily: "DM Sans, sans-serif", fontSize: "0.78rem", color: "#A0A0A8", marginTop: "0.2rem" }}>
-                      ECE Graduate · B.S. Electrical & Computer Engineering
+                      Electrical & Computer Engineer · Applied AI
                     </p>
                   </div>
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem", marginBottom: "1.5rem", paddingTop: "1rem", borderTop: "1px solid #2A2A2E" }}>
                   {[
-                    { icon: "⚡", text: "Junior Electrical Engineer @ Climb Works Design" },
-                    { icon: "🔬", text: "Embedded Systems Engineer @ Hayward Pool Products" },
-                    { icon: "✉", text: "atioluwanimofe@gmail.com" },
+                    { icon: "⚡", text: "Student Programmer @ Lipscomb University, Cybersecurity Department" },
+                    { icon: "🎓", text: "M.S. in Applied AI @ Lipscomb University, expected May 2028" },
+                    { icon: "🔬", text: "Before: Hayward Pool Products, Climb Works Design, Pro Charging Systems" },
+                    { icon: "📧", text: "atioluwanimofe@gmail.com" },
                     { icon: "📍", text: "Nashville, TN" },
                   ].map(({ icon, text }) => (
                     <div key={text} style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
@@ -341,7 +323,7 @@ export default function Home() {
                 </div>
 
                 <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-                  <a href="https://trevecca-my.sharepoint.com/:w:/g/personal/toadesanya_trevecca_edu/EdqgcF4nYllOsEf2sRReinkBMCbNtT6zw4XXsxyMax9cTg?e=fveRsX"
+                  <a href="/Tio_Adesanya_Resume.pdf"
                     target="_blank" rel="noreferrer"
                     style={{ flex: 1, background: "#F97316", color: "#fff", fontFamily: "Syne, sans-serif", fontWeight: 700, fontSize: "0.78rem", padding: "0.625rem 1rem", borderRadius: "4px", textDecoration: "none", textAlign: "center", letterSpacing: "0.04em", whiteSpace: "nowrap", display: "block" }}>
                     DOWNLOAD RESUME
@@ -389,7 +371,7 @@ export default function Home() {
       <section id="experiences" style={{ padding: "5rem 0", background: "#fff" }}>
         <div className="max-w-6xl mx-auto px-6">
           <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <SectionLabel text="3+ years of engineering experience" />
+            <SectionLabel text="Internships and work since 2023" />
             <SectionTitle>My Experience</SectionTitle>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "1px", background: "#E2E1DC", border: "1px solid #E2E1DC", borderRadius: "6px", overflow: "hidden" }}>
@@ -422,7 +404,7 @@ export default function Home() {
       <section id="educations" style={{ padding: "5rem 0", background: "#F5F4F0" }}>
         <div className="max-w-6xl mx-auto px-6">
           <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <SectionLabel text="Dual B.S. Degrees" />
+            <SectionLabel text="M.S. in progress, two B.S. degrees" />
             <SectionTitle>Education</SectionTitle>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", maxWidth: "800px", margin: "0 auto" }}>
@@ -531,7 +513,7 @@ export default function Home() {
             Open to collaborate & brainstorm
           </h2>
           <p style={{ fontFamily: "DM Sans, sans-serif", fontSize: "1rem", color: "#A0A0A8", marginBottom: "2rem" }}>
-            Ask me about engineering abroad, embedded systems, or robotics.
+            Ask me about engineering abroad, embedded systems, or building apps that help people.
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
             <Link href="/contact">
