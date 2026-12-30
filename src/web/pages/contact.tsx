@@ -42,7 +42,7 @@ export default function Contact() {
       </section>
 
       <section style={{ padding: "5rem 0", flex: 1 }}>
-        <div className="max-w-6xl mx-auto px-6" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "start" }}>
+        <div className="max-w-6xl mx-auto px-6" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", gap: "clamp(2rem,6vw,5rem)", alignItems: "start" }}>
 
           {/* Left */}
           <div>

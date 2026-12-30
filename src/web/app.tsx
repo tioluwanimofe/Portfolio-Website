@@ -1,6 +1,5 @@
 import { Route, Switch } from "wouter";
 import { Provider } from "./components/provider";
-import { AgentFeedback, RunableBadge } from "@runablehq/website-runtime";
 
 import Home from "./pages/index";
 import Projects from "./pages/projects";
@@ -23,8 +22,6 @@ function App() {
         <Route path="/blog/edit/:id" component={() => <BlogEditor mode="edit" />} />
         <Route path="/blog/:slug" component={BlogPost} />
       </Switch>
-      {import.meta.env.DEV && <AgentFeedback />}
-      {/* RunableBadge removed */}
     </Provider>
   );
 }

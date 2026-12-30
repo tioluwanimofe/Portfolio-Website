@@ -13,8 +13,8 @@ const app = new Hono<{ Bindings: Bindings }>();
 // ── Auth ──────────────────────────────────────────────────────────
 app.post("/api/auth/login", async (c) => {
   const { password } = await c.req.json<{ password: string }>();
-  const adminPassword = c.env.ADMIN_PASSWORD || "SCJ0314";
-  if (password === adminPassword) {
+  const adminPassword = c.env.ADMIN_PASSWORD || "";
+  if (adminPassword && password === adminPassword) {
     return c.json({ ok: true, token: btoa(`admin:${adminPassword}`) });
   }
   return c.json({ ok: false, error: "Invalid password" }, 401);
@@ -22,7 +22,7 @@ app.post("/api/auth/login", async (c) => {
 
 // middleware helper
 function getAdminPassword(c: any): string {
-  return c.env?.ADMIN_PASSWORD || "SCJ0314";
+  return c.env?.ADMIN_PASSWORD || "";
 }
 
 function isAuthorized(c: any): boolean {
@@ -31,7 +31,7 @@ function isAuthorized(c: any): boolean {
   try {
     const decoded = atob(auth.slice(7));
     const adminPassword = getAdminPassword(c);
-    return decoded === `admin:${adminPassword}`;
+    return !!adminPassword && decoded === `admin:${adminPassword}`;
   } catch {
     return false;
   }
